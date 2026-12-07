@@ -11,12 +11,13 @@
 
 | n | 本仓库 | 此前公开最好 | 文件 |
 |---|---|---|---|
-| 16 | 213 | 215 | `codes/n16_213.txt` |
+| 16 | 213 | 220（EinsteinArena） | `codes/n16_213.txt` |
 | 17 | **349**（两份不同的码） | 349 | `codes/n17_349.txt`、`codes/n17_349b.txt` |
 | 18 | **569** | 567 | `codes/n18_569.txt` |
 
-此前的数值取自 F. Weindel 与 R. Heckel，*LLM-Guided Search for Deletion-Correcting Codes*，
+n = 17、18 此前的数值取自 F. Weindel 与 R. Heckel，*LLM-Guided Search for Deletion-Correcting Codes*，
 arXiv:2504.00613（v2，2026）表 2 的 ReduMIS 一列；原文没有公开这些数值对应的码。
+n = 16 在 EinsteinArena（题目 two-deletion-code-16，2026 年 10 月）已有公开的 220 码；论文表中是 215。
 我们没有找到码长 18 更大的已发表两位删除码；如有遗漏，欢迎指正。
 
 ## 检验

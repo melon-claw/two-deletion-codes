@@ -68,11 +68,11 @@ footer{max-width:880px;margin:auto;padding:20px;font-size:13px;color:var(--muted
 
 <table>
 <tr><th>n</th><th class="num"><span class="zh">本工作</span><span class="en">This work</span></th><th class="num"><span class="zh">此前公开最好</span><span class="en">Previous best published</span></th><th class="num"><span class="zh">已知上界</span><span class="en">Known upper bound</span></th></tr>
-<tr><td>16</td><td class="num">213</td><td class="num">215</td><td class="num">487</td></tr>
+<tr><td>16</td><td class="num">213</td><td class="num">220</td><td class="num">487</td></tr>
 <tr><td>17</td><td class="num win">349</td><td class="num">349</td><td class="num">862</td></tr>
 <tr><td>18</td><td class="num win">569</td><td class="num">567</td><td class="num">1539</td></tr>
 </table>
-<p class="small"><span class="zh">此前最好和上界取自 Weindel 与 Heckel，arXiv:2504.00613 v2（2026）表 2（下界为 ReduMIS 列，上界为线性规划列）；原文未公开对应的码。码长 17 我们找到了两份不同的 349 码。</span><span class="en">Previous best and upper bounds from Weindel and Heckel, arXiv:2504.00613 v2 (2026), Table 2 (ReduMIS column; LP upper bound). Their codes were not published. At length 17 we found two different codes of size 349.</span></p>
+<p class="small"><span class="zh">n = 17、18 的此前最好和全部上界取自 Weindel 与 Heckel，arXiv:2504.00613 v2（2026）表 2（下界为 ReduMIS 列，上界为线性规划列），原文未公开对应的码；n = 16 的 220 是 EinsteinArena 上的公开码（2026 年 10 月）。码长 17 我们找到了两份不同的 349 码。</span><span class="en">For n = 17 and 18 the previous best, and all upper bounds, are from Weindel and Heckel, arXiv:2504.00613 v2 (2026), Table 2 (ReduMIS column; LP upper bound); their codes were not published. For n = 16, 220 is a public code on EinsteinArena (October 2026). At length 17 we found two different codes of size 349.</span></p>
 
 <ol class="toc">
 <li><a href="#s1"><span class="zh">二进制串与计数</span><span class="en">Binary strings and counting</span></a></li>
@@ -298,7 +298,7 @@ python3 tools/verify_lcs.py codes/n18_569.txt</pre>
 <ul>
 <li>“此前公开最好”是我们在 Weindel–Heckel 论文表 2 中找到的数值；不排除别处有更大的、未发表的结果。欢迎指正。</li>
 <li>结果尚未经过同行评审，但正确性不依赖评审：任何人都能用上面的程序复核。</li>
-<li>n = 16 我们的 213 仍比纪录 215 少 2 个。</li>
+<li>n = 16 我们的 213 仍比纪录 220（EinsteinArena 上的公开码）少 7 个。</li>
 </ul>
 </div>
 <div class="en">
@@ -306,7 +306,7 @@ python3 tools/verify_lcs.py codes/n18_569.txt</pre>
 <ul>
 <li>"Previous best published" is what we found in Table 2 of Weindel–Heckel; larger unpublished results may exist. Corrections welcome.</li>
 <li>The result is not peer reviewed, but its correctness does not depend on review: anyone can re-check it with the programs above.</li>
-<li>At n = 16 our 213 is still 2 short of the record 215.</li>
+<li>At n = 16 our 213 is still 7 short of the record 220 (a public code on EinsteinArena).</li>
 </ul>
 </div>
 </main>

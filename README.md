@@ -12,13 +12,14 @@ This repository gives explicit codes and the programs that found and check them.
 
 | n | size here | previous best published | file |
 |---|---|---|---|
-| 16 | 213 | 215 | `codes/n16_213.txt` |
+| 16 | 213 | 220 (EinsteinArena) | `codes/n16_213.txt` |
 | 17 | **349** (two different codes) | 349 | `codes/n17_349.txt`, `codes/n17_349b.txt` |
 | 18 | **569** | 567 | `codes/n18_569.txt` |
 
-The previous values are the ReduMIS column of Table 2 in F. Weindel and R. Heckel,
-*LLM-Guided Search for Deletion-Correcting Codes*, arXiv:2504.00613 (v2, 2026); the codes
-behind those numbers were not published. We are not aware of a larger published
+For n = 17 and 18 the previous values are the ReduMIS column of Table 2 in F. Weindel and
+R. Heckel, *LLM-Guided Search for Deletion-Correcting Codes*, arXiv:2504.00613 (v2, 2026); the
+codes behind those numbers were not published. For n = 16 a public code of 220 words was found
+on EinsteinArena (problem two-deletion-code-16, October 2026); the paper's table lists 215. We are not aware of a larger published
 two-deletion code of length 18; corrections are welcome.
 
 ## Check the codes
