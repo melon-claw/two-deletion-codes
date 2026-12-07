@@ -1,6 +1,6 @@
 # Binary two-deletion-correcting codes of length 17 and 18
 
-[中文说明见下方](#中文说明)
+[中文](README.zh-CN.md)
 
 A binary code C ⊆ {0,1}^n corrects any 2 deletions if no two distinct codewords
 can be turned into the same string by deleting 2 bits from each — equivalently, every
@@ -58,23 +58,3 @@ The full conflict graph is kept in memory (about 4.5 GB for n = 18).
 
 MIT, see `LICENSE`. The code files are data and may be used freely.
 
----
-
-## 中文说明
-
-二进制码 C ⊆ {0,1}^n 能纠正任意 2 个删除，当且仅当任意两个不同码字各删掉 2 位后不会得到同一个串，
-等价于任意两码字的最长公共子序列长度 < n − 2。
-
-| n | 本仓库 | 此前公开最好 |
-|---|---|---|
-| 16 | 213 | 215 |
-| 17 | **349**（两份不同的码） | 349 |
-| 18 | **569** | 567 |
-
-此前的数值来自 Weindel–Heckel（arXiv:2504.00613 v2）表 2 的 ReduMIS 列，原文未公开码本身。
-
-检验：`python3 tools/verify.py codes/n18_569.txt` 与 `python3 tools/verify_lcs.py codes/n18_569.txt`，
-两种方法互相独立，都应输出 `OK`。
-
-搜索方法：在冲突图上做大邻域搜索，每轮拆掉约 22 个相邻码字，
-把释放出的小子图用位集分支定界精确求最大独立集，不变小就采纳，单核每秒约 1,500 轮。
