@@ -2,6 +2,8 @@
 
 [中文](README.zh-CN.md)
 
+An explanation from high-school mathematics up, with interactive demos (Chinese/English): `docs/index.html`.
+
 A binary code C ⊆ {0,1}^n corrects any 2 deletions if no two distinct codewords
 can be turned into the same string by deleting 2 bits from each — equivalently, every
 pair of codewords has longest common subsequence < n − 2.

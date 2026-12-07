@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>两位删除纠错码 · Two-deletion-correcting codes</title>
+<style>
+:root{--ink:#1d2430;--muted:#5b6575;--line:#dfe3ea;--bg:#fbfbf8;--card:#fff;--acc:#1f6f8b;--acc2:#c0563a;--ok:#2e7d4f;--bad:#b23b3b;--code:#f3f4f1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+.bar{max-width:880px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 20px}
+.bar b{flex:1;font-size:15px}
+.bar button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font:inherit;font-size:14px}
+.bar button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{max-width:880px;margin:auto;padding:24px 20px 80px}
+h1{font-size:32px;line-height:1.3;margin:28px 0 8px}
+h2{font-size:24px;margin:56px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+h2 .no{color:var(--acc);margin-right:8px}
+h3{font-size:19px;margin:28px 0 4px}
+.lead{font-size:19px;color:var(--muted)}
+code,.mono{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.92em}
+code{background:var(--code);padding:1px 5px;border-radius:4px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:18px 0}
+.def{border-left:4px solid var(--acc)}
+.thm{border-left:4px solid var(--acc2)}
+.box .tag{font-size:13px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em}
+.thm .tag{color:var(--acc2)}
+.widget{background:#f5f8fa;border:1px solid #d4e2ea;border-radius:10px;padding:16px 18px;margin:20px 0}
+.widget .tag{font-size:13px;font-weight:600;color:var(--acc)}
+input[type=text]{font:16px "SF Mono",Menlo,Consolas,monospace;padding:6px 8px;border:1px solid #b9c6d0;border-radius:6px;width:15em;max-width:100%}
+select,.widget button{font:inherit;font-size:15px;padding:4px 10px;border:1px solid #b9c6d0;border-radius:6px;background:#fff;cursor:pointer}
+.out{margin-top:10px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font:14px "SF Mono",Menlo,Consolas,monospace;background:#fff;border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.chip.hit{background:#fde9e4;border-color:var(--acc2)}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+th{background:#f1f3f6}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.win{color:var(--acc2);font-weight:700}
+canvas{max-width:100%;height:auto;display:block;margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.bitrow span{display:inline-block;width:1.6em;text-align:center;border:1px solid var(--line);border-radius:4px;margin:1px;font-family:Menlo,monospace;background:#fff}
+.bitrow span.gone{background:#eee;color:#aaa;text-decoration:line-through}
+.bitrow span.keep{background:#e7f3ec}
+.toc{columns:2;font-size:15px;margin:16px 0;padding-left:20px}
+.small{font-size:14px;color:var(--muted)}
+.steps li{margin:6px 0}
+.chart{width:100%;height:auto}
+footer{max-width:880px;margin:auto;padding:20px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+[lang=en] .zh, [lang=zh-CN] .en{display:none}
+@media(max-width:600px){.toc{columns:1}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<b><span class="zh">两位删除纠错码</span><span class="en">Two-deletion-correcting codes</span></b>
+<button id="bzh" onclick="setLang('zh')">中文</button><button id="ben" onclick="setLang('en')">English</button>
+<a href="https://github.com/melon-claw/two-deletion-codes" style="font-size:14px">GitHub</a>
+</div></header>
+<main>
+
+<h1><span class="zh">丢了任意两位也能还原：<br>码长 18 找到 569 个码字</span><span class="en">Recover from any two lost bits:<br>a length-18 code with 569 codewords</span></h1>
+<p class="lead zh">这一页从高中数学讲起，解释“两位删除纠错码”是什么、为什么难、我们怎么找到一个比公开纪录多 2 个码字的码，以及你怎样自己验证它。</p>
+<p class="lead en">This page starts from high-school mathematics and explains what a two-deletion-correcting code is, why finding a large one is hard, how we found one with two more codewords than the best published, and how you can check it yourself.</p>
+
+<table>
+<tr><th>n</th><th class="num"><span class="zh">本工作</span><span class="en">This work</span></th><th class="num"><span class="zh">此前公开最好</span><span class="en">Previous best published</span></th><th class="num"><span class="zh">已知上界</span><span class="en">Known upper bound</span></th></tr>
+<tr><td>16</td><td class="num">213</td><td class="num">215</td><td class="num">487</td></tr>
+<tr><td>17</td><td class="num win">349</td><td class="num">349</td><td class="num">862</td></tr>
+<tr><td>18</td><td class="num win">569</td><td class="num">567</td><td class="num">1539</td></tr>
+</table>
+<p class="small"><span class="zh">此前最好和上界取自 Weindel 与 Heckel，arXiv:2504.00613 v2（2026）表 2（下界为 ReduMIS 列，上界为线性规划列）；原文未公开对应的码。码长 17 我们找到了两份不同的 349 码。</span><span class="en">Previous best and upper bounds from Weindel and Heckel, arXiv:2504.00613 v2 (2026), Table 2 (ReduMIS column; LP upper bound). Their codes were not published. At length 17 we found two different codes of size 349.</span></p>
+
+<ol class="toc">
+<li><a href="#s1"><span class="zh">二进制串与计数</span><span class="en">Binary strings and counting</span></a></li>
+<li><a href="#s2"><span class="zh">删除与子序列</span><span class="en">Deletions and subsequences</span></a></li>
+<li><a href="#s3"><span class="zh">为什么关心删除</span><span class="en">Why deletions matter</span></a></li>
+<li><a href="#s4"><span class="zh">纠错的条件</span><span class="en">When can we correct?</span></a></li>
+<li><a href="#s5"><span class="zh">只删一位：VT 码</span><span class="en">One deletion: VT codes</span></a></li>
+<li><a href="#s6"><span class="zh">两位删除为什么难</span><span class="en">Why two deletions are hard</span></a></li>
+<li><a href="#s7"><span class="zh">变成图论问题</span><span class="en">Turning it into a graph problem</span></a></li>
+<li><a href="#s8"><span class="zh">我们的搜索方法</span><span class="en">Our search method</span></a></li>
+<li><a href="#s9"><span class="zh">走过的路线</span><span class="en">The routes we tried</span></a></li>
+<li><a href="#s10"><span class="zh">自己验证</span><span class="en">Check it yourself</span></a></li>
+</ol>
+
+<!-- 1 -->
+<h2 id="s1"><span class="no">1</span><span class="zh">二进制串与计数</span><span class="en">Binary strings and counting</span></h2>
+<div class="zh">
+<p>一个<b>二进制串</b>就是由 0 和 1 排成的一行，比如 <code>0110</code>。串里符号的个数叫它的<b>长度</b>。长度为 n 的二进制串有多少个？每一位有 2 种选法，n 位相互独立，用乘法原理得 2 × 2 × … × 2 = 2<sup>n</sup> 个。我们把它们组成的集合记作 {0,1}<sup>n</sup>。</p>
+<p>2<sup>n</sup> 长得很快：2<sup>10</sup> = 1,024，2<sup>16</sup> = 65,536，2<sup>18</sup> = 262,144。后面会看到，这个“全体串”的集合正是我们要在其中挑选的范围。</p>
+<p>高中还学过组合数 C(n,k)：从 n 个位置里选 k 个的方法数。比如从 18 个位置里选 2 个删掉，有 C(18,2) = 153 种选法。</p>
+</div>
+<div class="en">
+<p>A <b>binary string</b> is a row of 0s and 1s, such as <code>0110</code>; the number of symbols is its <b>length</b>. How many binary strings have length n? Each position has 2 choices and the positions are independent, so by the multiplication principle there are 2 × 2 × … × 2 = 2<sup>n</sup>. We write {0,1}<sup>n</sup> for the set of them.</p>
+<p>2<sup>n</sup> grows quickly: 2<sup>10</sup> = 1,024, 2<sup>16</sup> = 65,536, 2<sup>18</sup> = 262,144. This set of all strings is where we will be choosing from.</p>
+<p>We also need the binomial coefficient C(n,k), the number of ways to choose k positions out of n. For example, there are C(18,2) = 153 ways to choose 2 of 18 positions to delete.</p>
+</div>
+
+<!-- 2 -->
+<h2 id="s2"><span class="no">2</span><span class="zh">删除与子序列</span><span class="en">Deletions and subsequences</span></h2>
+<div class="box def"><div class="tag"><span class="zh">定义</span><span class="en">Definition</span></div>
+<div class="zh">从串 x 里<b>删除</b>一位，就是去掉某个位置的符号，其余符号按原顺序靠拢，长度减 1。删掉若干位后剩下的串叫 x 的<b>子序列</b>。注意子序列不要求连续：<code>0110</code> 删掉第 2、3 位得 <code>00</code>。</div>
+<div class="en">To <b>delete</b> a bit from x is to remove the symbol at one position and close the gap, keeping the order; the length drops by one. What is left after some deletions is a <b>subsequence</b> of x. Subsequences need not be contiguous: deleting positions 2 and 3 of <code>0110</code> gives <code>00</code>.</div>
+</div>
+<div class="zh">
+<p>删 2 位共有 C(n,2) 种删法，但不同删法常常得到同一个结果。比如在 <code>0011</code> 里，删掉两个 0 中的哪一个都一样。关键观察：<b>在一段连续相同的符号（称为一个“游程”）里删哪一位，结果都相同。</b>所以删 1 位能得到的不同结果数，恰好等于串的游程个数。</p>
+<p>我们把 x 删掉 2 位能得到的全部不同串组成的集合叫 x 的<b>2-删除球</b>，记作 D<sub>2</sub>(x)。下面可以亲手试一试。</p>
+</div>
+<div class="en">
+<p>There are C(n,2) ways to delete 2 bits, but different ways often give the same result: in <code>0011</code> it does not matter which 0 you delete. The key observation: <b>deleting any bit inside a block of equal symbols (a "run") gives the same result.</b> So the number of distinct results of one deletion equals the number of runs.</p>
+<p>The set of all distinct strings obtained from x by deleting 2 bits is the <b>2-deletion ball</b> of x, written D<sub>2</sub>(x). Try it:</p>
+</div>
+<div class="widget">
+<div class="tag"><span class="zh">互动：删除球</span><span class="en">Try it: the deletion ball</span></div>
+<input type="text" id="w1in" value="01100101" maxlength="14">
+<div class="out" id="w1out"></div>
+</div>
+
+<!-- 3 -->
+<h2 id="s3"><span class="no">3</span><span class="zh">为什么关心删除</span><span class="en">Why deletions matter</span></h2>
+<div class="zh">
+<p>你可能听说过纠错码：二维码脏了一块还能扫，光盘划了还能读。那些码主要对付<b>替换</b>错误：某一位 0 变成了 1，但位置还在。<b>删除</b>错误更麻烦：一位直接消失，后面所有符号都往前错一格，你甚至不知道丢的是哪一位。</p>
+<p>删除错误出现在很多地方：通信中收发两端的时钟不同步会漏采一位；用 DNA 存储数据时，合成和测序会漏掉碱基；硬盘磁道上的位置偏移也会造成类似效果。因此人们希望设计一组“码字”，即使传输中丢了任意 2 位，接收方也能唯一判断原来发的是哪个码字。</p>
+</div>
+<div class="en">
+<p>You may know error-correcting codes from QR codes that still scan when smudged. Those mainly handle <b>substitutions</b>: a 0 turns into a 1 but stays in place. <b>Deletions</b> are nastier: a bit simply vanishes, everything after it shifts by one, and you do not even know which bit was lost.</p>
+<p>Deletions show up when sender and receiver clocks drift and a bit is missed, when DNA used for data storage loses bases during synthesis or sequencing, and with position jitter on magnetic tracks. So we want a set of "codewords" such that even if any 2 bits are lost, the receiver can still tell which codeword was sent.</p>
+</div>
+
+<!-- 4 -->
+<h2 id="s4"><span class="no">4</span><span class="zh">纠错的条件</span><span class="en">When can we correct?</span></h2>
+<div class="zh">
+<p>假设发送方只会发码 C 里的串，接收方收到一个长度 n−2 的串 y。如果有两个不同码字 a、b 都能删 2 位变成 y，接收方就无法区分。反过来，如果任意两个码字的删除球都不相交，那么 y 只可能来自唯一一个码字。</p>
+</div>
+<div class="en">
+<p>Suppose the sender only sends strings in a code C and the receiver gets a string y of length n−2. If two different codewords a and b can both become y, the receiver cannot tell them apart. Conversely, if the deletion balls of any two codewords are disjoint, y came from exactly one codeword.</p>
+</div>
+<div class="box thm"><div class="tag"><span class="zh">命题</span><span class="en">Proposition</span></div>
+<div class="zh">码 C ⊆ {0,1}<sup>n</sup> 能纠正任意 2 个删除 ⇔ 对任意不同的 a, b ∈ C，D<sub>2</sub>(a) ∩ D<sub>2</sub>(b) = ∅ ⇔ a 与 b 的最长公共子序列长度 &lt; n − 2。</div>
+<div class="en">A code C ⊆ {0,1}<sup>n</sup> corrects any 2 deletions ⇔ for all distinct a, b ∈ C, D<sub>2</sub>(a) ∩ D<sub>2</sub>(b) = ∅ ⇔ the longest common subsequence of a and b has length &lt; n − 2.</div>
+</div>
+<div class="zh"><p>第二个等价的理由：两个球有公共元素 y，就是 y 同时是 a 和 b 的长度 n−2 的子序列，也就是它们有长度 ≥ n−2 的公共子序列。我们把这样的一对 a、b 称为<b>冲突</b>。最长公共子序列（LCS）可以用动态规划在 n² 步内算出，这是我们第二个检验程序的原理。</p></div>
+<div class="en"><p>For the second equivalence: the balls share an element y exactly when y is a common subsequence of a and b of length n−2, i.e. when they have a common subsequence of length ≥ n−2. Call such a pair <b>conflicting</b>. The longest common subsequence (LCS) is computed by dynamic programming in n² steps; this is how our second checker works.</p></div>
+<div class="widget">
+<div class="tag"><span class="zh">互动：两个串冲突吗？</span><span class="en">Try it: do two strings conflict?</span></div>
+<input type="text" id="w2a" value="0101100110" maxlength="16"> <input type="text" id="w2b" value="0110101010" maxlength="16">
+<div class="out" id="w2out"></div>
+</div>
+
+<!-- 5 -->
+<h2 id="s5"><span class="no">5</span><span class="zh">只删一位：VT 码</span><span class="en">One deletion: VT codes</span></h2>
+<div class="zh">
+<p>只删 1 位的情形，1965 年就有了漂亮的答案。Varshamov–Tenengolts（VT）码取所有满足</p>
+<p style="text-align:center">1·x<sub>1</sub> + 2·x<sub>2</sub> + … + n·x<sub>n</sub> ≡ 0 (mod n+1)</p>
+<p>的串。也就是把每个 1 所在的位置编号加起来，看除以 n+1 的余数。Levenshtein 证明了它能纠正 1 个删除：删掉一位后，加权和的变化量只和“删掉的是 0 还是 1、它右边有几个 1 或左边有几个 0”有关，接收方据此能唯一算出该在哪里补回什么。</p>
+<p>VT 码的大小约为 2<sup>n</sup>/(n+1)，而且已知这在量级上是最好的。也就是说，单删除问题有一个简单的公式答案。</p>
+</div>
+<div class="en">
+<p>For a single deletion there has been a beautiful answer since 1965. The Varshamov–Tenengolts (VT) code takes all strings with</p>
+<p style="text-align:center">1·x<sub>1</sub> + 2·x<sub>2</sub> + … + n·x<sub>n</sub> ≡ 0 (mod n+1),</p>
+<p>i.e. add up the positions of the 1s and look at the remainder mod n+1. Levenshtein proved it corrects one deletion: after a deletion, the change in the weighted sum depends only on whether a 0 or 1 was lost and how many 1s lie to its right (or 0s to its left), which lets the receiver work out what to put back and where.</p>
+<p>A VT code has about 2<sup>n</sup>/(n+1) words, which is the right order of magnitude. The single-deletion problem has a simple formula answer.</p>
+</div>
+
+<!-- 6 -->
+<h2 id="s6"><span class="no">6</span><span class="zh">两位删除为什么难</span><span class="en">Why two deletions are hard</span></h2>
+<div class="zh">
+<p>换成 2 个删除，就没有这样的公式了。已知的显式构造（例如 Helberg 码，把 VT 的权重换成更快增长的数列）在 n = 18 时只有 43 个码字，而最好的计算机搜索能找到五六百个。数学家能证明的上界和最好的下界之间也差着两三倍（见开头表格）。</p>
+<p>一个粗略的估计：一个串的游程数大约是 n/2，删 2 位的不同结果大约是 n²/8 量级（n = 18 时随机串平均约 44 个）。所有码字的删除球互不相交，又都装在长度 n−2 的 2<sup>n−2</sup> 个串里，所以码的大小大约不超过 2<sup>n</sup>/n² 的量级（这只是直觉，严格的上界要更小心地处理游程少的串）。精确的最大值，对 n = 16, 17, 18 都不知道。</p>
+<p>所以这类问题的现状是：<b>谁能用计算机找到更大的码，谁就刷新纪录</b>。而一个码对不对，任何人都可以用程序在几秒内检查。这正是“适合机器做、又能被精确判定”的问题。</p>
+</div>
+<div class="en">
+<p>With two deletions there is no such formula. Known explicit constructions (e.g. Helberg codes, which replace the VT weights by a faster-growing sequence) give only 43 codewords at n = 18, while the best computer searches find five to six hundred. The provable upper bounds are still two to three times the best lower bounds (see the table at the top).</p>
+<p>A rough estimate: a string has about n/2 runs, so two deletions give on the order of n²/8 distinct results (about 44 on average for a random string at n = 18). The balls of different codewords are disjoint and all live among the 2<sup>n−2</sup> strings of length n−2, so a code has at most roughly 2<sup>n</sup>/n² words. (This is intuition only; a rigorous bound must treat strings with few runs carefully.) The exact maximum is unknown for n = 16, 17, 18.</p>
+<p>So the state of the art is: <b>whoever finds a bigger code by computer sets the record</b>, and anyone can check a code in seconds. That makes it a problem well suited to machines and to exact verification.</p>
+</div>
+
+<!-- 7 -->
+<h2 id="s7"><span class="no">7</span><span class="zh">变成图论问题</span><span class="en">Turning it into a graph problem</span></h2>
+<div class="zh">
+<p>把每个长度 n 的串画成一个点，冲突的两个串之间连一条线，得到一张<b>冲突图</b>。那么一个两位删除纠错码，就是一组<b>两两不相连</b>的点。图论里这叫<b>独立集</b>。我们要找的是最大的独立集。</p>
+<p>下面的小部件对小的 n 画出冲突图，并用穷举求出真正的最大独立集（红点）。</p>
+</div>
+<div class="en">
+<p>Draw each string of length n as a dot and join two dots when they conflict; this is the <b>conflict graph</b>. A two-deletion-correcting code is then a set of dots with <b>no line between any two of them</b>, which graph theory calls an <b>independent set</b>. We want the largest one.</p>
+<p>The widget below draws the conflict graph for small n and finds a true maximum independent set by exhaustive search (red dots).</p>
+</div>
+<div class="widget">
+<div class="tag"><span class="zh">互动：小 n 的冲突图</span><span class="en">Try it: the conflict graph for small n</span></div>
+n = <select id="w3n"><option>5</option><option selected>6</option><option>7</option></select>
+<div class="out" id="w3out"></div>
+<canvas id="w3c" width="760" height="520"></canvas>
+</div>
+<div class="zh">
+<p>麻烦在于规模。n = 18 时图有 2<sup>18</sup> = 262,144 个点、约 5.4 亿条边，每个点平均和 4,000 多个点冲突。求最大独立集是著名的 NP 困难问题，没有已知的快速通用算法，只能靠聪明的搜索。</p>
+<table>
+<tr><th>n</th><th class="num"><span class="zh">点数</span><span class="en">vertices</span></th><th class="num"><span class="zh">边数</span><span class="en">edges</span></th><th class="num"><span class="zh">平均度数</span><span class="en">avg. degree</span></th></tr>
+<tr><td>16</td><td class="num">65,536</td><td class="num">80,964,349</td><td class="num">2,471</td></tr>
+<tr><td>17</td><td class="num">131,072</td><td class="num">210,728,685</td><td class="num">3,216</td></tr>
+<tr><td>18</td><td class="num">262,144</td><td class="num">540,270,870</td><td class="num">4,122</td></tr>
+</table>
+</div>
+<div class="en">
+<p>The trouble is size. At n = 18 the graph has 2<sup>18</sup> = 262,144 vertices and about 540 million edges; each vertex conflicts with over 4,000 others on average. Maximum independent set is a famous NP-hard problem with no known fast general algorithm, so we rely on clever search.</p>
+<table>
+<tr><th>n</th><th class="num">vertices</th><th class="num">edges</th><th class="num">avg. degree</th></tr>
+<tr><td>16</td><td class="num">65,536</td><td class="num">80,964,349</td><td class="num">2,471</td></tr>
+<tr><td>17</td><td class="num">131,072</td><td class="num">210,728,685</td><td class="num">3,216</td></tr>
+<tr><td>18</td><td class="num">262,144</td><td class="num">540,270,870</td><td class="num">4,122</td></tr>
+</table>
+</div>
+<div class="zh"><p class="small">建图的小技巧：不必两两比较 2<sup>n</sup> 个串。先为每个长度 n−2 的串 y 列出“哪些码字能删成 y”，同一张清单里的串两两冲突。这样建图只需几十秒。</p></div>
+<div class="en"><p class="small">A trick for building the graph: rather than comparing all pairs, list for every string y of length n−2 which words can be shortened to y; words on the same list conflict. This builds the graph in tens of seconds.</p></div>
+
+<!-- 8 -->
+<h2 id="s8"><span class="no">8</span><span class="zh">我们的搜索方法</span><span class="en">Our search method</span></h2>
+<h3><span class="zh">第一步：贪心</span><span class="en">Step 1: greedy</span></h3>
+<p class="zh">每次挑当前冲突最少的点放进码里，删掉它和它的所有邻居，重复到图空为止。直觉是：冲突少的点“占地”小。n = 17 时贪心就能给出 327 个码字。</p>
+<p class="en">Repeatedly pick the vertex with the fewest remaining conflicts, put it in the code, and delete it and its neighbours. Intuition: low-conflict words take up little room. At n = 17 greedy already gives 327 codewords.</p>
+<h3><span class="zh">第二步：局部搜索</span><span class="en">Step 2: local search</span></h3>
+<p class="zh">试着用 2 个新点换掉 1 个旧点（一换二），或强行塞进一个点、踢掉和它冲突的码字，再重新补满。这能把 n = 17 推到 344，但之后就停住了，像爬到一个小山头。</p>
+<p class="en">Try swapping one codeword for two new ones, or force a word in, evict its conflicts and refill. This pushes n = 17 to 344, then stalls, like reaching the top of a small hill.</p>
+<h3><span class="zh">第三步：大邻域搜索 + 精确求解（关键）</span><span class="en">Step 3: large-neighbourhood search with an exact solver (the key step)</span></h3>
+<div class="zh">
+<ol class="steps">
+<li>从当前最好的码里，拆掉约 22 个“彼此靠近”的码字（沿冲突图走两步找邻居）。</li>
+<li>找出所有不和剩下码字冲突的串，通常只有 50 到 300 个。只有它们有资格补进来。</li>
+<li>在这几百个串组成的小图上，<b>精确</b>求最大独立集。</li>
+<li>如果补回来的不少于拆掉的，就接受新码；多了就是进步，一样多也接受，让搜索在“高原”上随机走动。</li>
+</ol>
+<p>第 3 步的精确求解用的是<b>分支定界</b>：逐个决定选不选某个点，同时估一个“最多还能再选几个”的上界，如果现有数量加上界都赢不了当前最好，这条分支就不用再往下试。上界来自<b>染色</b>：把候选点分成若干组，每组里的点两两冲突，那么每组最多选一个，组数就是上界。实现时用位运算，一次处理 64 个点。</p>
+<p>以前我们把小图写成文件交给外部求解器，每 10 到 20 秒才做一轮；改成程序内部精确求解后，每秒能做约 1,500 轮。速度提高几万倍，是这次能刷新纪录的主要原因。</p>
+</div>
+<div class="en">
+<ol class="steps">
+<li>From the current best code, remove about 22 codewords that are close to each other (found by walking two steps in the conflict graph).</li>
+<li>Collect every word that does not conflict with the remaining codewords: usually only 50 to 300. Only these can be added back.</li>
+<li>Solve maximum independent set on this small graph <b>exactly</b>.</li>
+<li>Accept the new code if it is not smaller. Bigger is progress; equal is also accepted, so the search can wander across plateaus.</li>
+</ol>
+<p>Step 3 uses <b>branch and bound</b>: decide vertex by vertex whether to take it, while estimating how many more could possibly be taken; if the current count plus that bound cannot beat the best so far, abandon the branch. The bound comes from <b>colouring</b>: split the candidates into groups whose members all conflict with each other; at most one per group can be chosen, so the number of groups is a bound. Bit operations handle 64 vertices at a time.</p>
+<p>Earlier we wrote each small graph to a file for an external solver, which took 10 to 20 seconds per round. Solving it inside our own program does about 1,500 rounds per second. That speed-up of tens of thousands of times is the main reason the record fell.</p>
+</div>
+<div class="widget">
+<div class="tag"><span class="zh">各路线在 n = 18 上的进展</span><span class="en">Progress at n = 18 by route</span></div>
+<svg class="chart" viewBox="0 0 760 230" id="w4"></svg>
+</div>
+
+<!-- 9 -->
+<h2 id="s9"><span class="no">9</span><span class="zh">走过的路线</span><span class="en">The routes we tried</span></h2>
+<p class="zh">我们按“一条思路一条路线、走不通也留下记录”的方式工作。每个结果都必须通过检验程序才算数。</p>
+<p class="en">We worked one route per idea, keeping notes even for dead ends. Nothing counted until the checker accepted it.</p>
+<table>
+<tr><th><span class="zh">路线</span><span class="en">Route</span></th><th><span class="zh">做法</span><span class="en">Idea</span></th><th class="num">n=16</th><th class="num">n=17</th><th class="num">n=18</th><th><span class="zh">结论</span><span class="en">Verdict</span></th></tr>
+<tr><td>ils-baseline</td><td><span class="zh">贪心 + 局部搜索，10 分钟</span><span class="en">greedy + local search, 10 min</span></td><td class="num">211</td><td class="num">344</td><td class="num">557</td><td><span class="zh">很快停住</span><span class="en">stalls quickly</span></td></tr>
+<tr><td>kamis</td><td><span class="zh">开源求解器 KaMIS 跑整张图</span><span class="en">open-source KaMIS on the whole graph</span></td><td class="num">211</td><td class="num">—</td><td class="num">—</td><td><span class="zh">纪录用的 ReduMIS 需要超过 15 GB 内存，跑不动</span><span class="en">ReduMIS, used for the records, needs more than 15 GB of memory</span></td></tr>
+<tr><td>symmetry</td><td><span class="zh">只找翻转 / 取补后不变的码</span><span class="en">only codes invariant under reversal / complement</span></td><td class="num">210</td><td class="num">—</td><td class="num">—</td><td><span class="zh">变差，走不通</span><span class="en">worse; dead end</span></td></tr>
+<tr><td>lns</td><td><span class="zh">大邻域搜索，子图交给 ReduMIS</span><span class="en">LNS, subgraph sent to ReduMIS</span></td><td class="num">212</td><td class="num">346</td><td class="num">562</td><td><span class="zh">有效但慢</span><span class="en">works but slow</span></td></tr>
+<tr><td>lns2</td><td><span class="zh">大邻域搜索，程序内精确求解</span><span class="en">LNS, in-process exact solver</span></td><td class="num">213</td><td class="num win">349</td><td class="num win">569</td><td><span class="zh">追平 / 超过纪录</span><span class="en">ties / beats the record</span></td></tr>
+</table>
+<p class="small zh">对称这条路的启示：好码往往没有漂亮的对称性，强加对称会损失码字。</p>
+<p class="small en">Lesson from the symmetry route: good codes need not be symmetric, and forcing symmetry costs codewords.</p>
+
+<!-- 10 -->
+<h2 id="s10"><span class="no">10</span><span class="zh">自己验证</span><span class="en">Check it yourself</span></h2>
+<div class="zh">
+<p>纪录类结果最重要的是可验证。仓库里有两种互相独立的检验程序，只需要 Python：</p>
+</div>
+<div class="en"><p>For a record, verifiability is what matters. The repository has two independent checkers that need only Python:</p></div>
+<pre class="box mono" style="white-space:pre-wrap">python3 tools/verify.py     codes/n18_569.txt
+python3 tools/verify_lcs.py codes/n18_569.txt</pre>
+<div class="zh">
+<ul>
+<li><code>verify.py</code> 对每个码字列出删 2 位能得到的所有串，检查没有一个串出现两次（第 4 节命题的第一种说法）。</li>
+<li><code>verify_lcs.py</code> 对全部 C(569,2) = 161,596 对码字逐对计算最长公共子序列，检查都小于 16（第二种说法）。</li>
+</ul>
+<p>两者都输出 <code>OK n=18 size=569</code>。你也可以在下面直接把码文件拖进来，用浏览器检验。</p>
+</div>
+<div class="en">
+<ul>
+<li><code>verify.py</code> lists every string obtainable from each codeword by 2 deletions and checks none appears twice (first form of the proposition in section 4).</li>
+<li><code>verify_lcs.py</code> computes the LCS of all C(569,2) = 161,596 pairs and checks each is below 16 (second form).</li>
+</ul>
+<p>Both print <code>OK n=18 size=569</code>. You can also check a code file right here in the browser:</p>
+</div>
+<div class="widget">
+<div class="tag"><span class="zh">互动：在浏览器里检验</span><span class="en">Try it: check in the browser</span></div>
+<button id="w5load"><span class="zh">载入 n=18 的 569 码并检验</span><span class="en">Load the n=18 code of size 569 and check</span></button>
+<input type="file" id="w5file" accept=".txt">
+<div class="out" id="w5out"></div>
+</div>
+<div class="zh">
+<h3>注意事项</h3>
+<ul>
+<li>“此前公开最好”是我们在 Weindel–Heckel 论文表 2 中找到的数值；不排除别处有更大的、未发表的结果。欢迎指正。</li>
+<li>结果尚未经过同行评审，但正确性不依赖评审：任何人都能用上面的程序复核。</li>
+<li>n = 16 我们的 213 仍比纪录 215 少 2 个。</li>
+</ul>
+</div>
+<div class="en">
+<h3>Caveats</h3>
+<ul>
+<li>"Previous best published" is what we found in Table 2 of Weindel–Heckel; larger unpublished results may exist. Corrections welcome.</li>
+<li>The result is not peer reviewed, but its correctness does not depend on review: anyone can re-check it with the programs above.</li>
+<li>At n = 16 our 213 is still 2 short of the record 215.</li>
+</ul>
+</div>
+</main>
+<footer>
+<span class="zh">代码与码文件：</span><span class="en">Code and code files: </span><a href="https://github.com/melon-claw/two-deletion-codes">github.com/melon-claw/two-deletion-codes</a> · MIT
+</footer>
+
+<script>
+// ---------- language ----------
+function setLang(l){document.documentElement.lang=(l==='en'?'en':'zh-CN');document.getElementById('bzh').classList.toggle('on',l!=='en');document.getElementById('ben').classList.toggle('on',l==='en');try{localStorage.setItem('lang',l)}catch(e){}render();}
+const T=(zh,en)=>document.documentElement.lang==='en'?en:zh;
+
+// ---------- helpers ----------
+function del2(s){const n=s.length,out=new Set();for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)out.add(s.slice(0,i)+s.slice(i+1,j)+s.slice(j+1));return out;}
+function del1(s){const out=new Set();for(let i=0;i<s.length;i++)out.add(s.slice(0,i)+s.slice(i+1));return out;}
+function runs(s){let r=s.length?1:0;for(let i=1;i<s.length;i++)if(s[i]!==s[i-1])r++;return r;}
+function lcs(a,b){const m=b.length;let prev=new Array(m+1).fill(0);const tab=[prev];for(const x of a){const cur=new Array(m+1).fill(0);for(let j=0;j<m;j++)cur[j+1]=x===b[j]?prev[j]+1:Math.max(prev[j+1],cur[j]);tab.push(cur);prev=cur;}
+  // backtrack
+  let i=a.length,j=m,seq='';while(i>0&&j>0){if(a[i-1]===b[j-1]&&tab[i][j]===tab[i-1][j-1]+1){seq=a[i-1]+seq;i--;j--;}else if(tab[i-1][j]>=tab[i][j-1])i--;else j--;}return seq;}
+const clean=s=>s.replace(/[^01]/g,'');
+
+// ---------- widget 1 ----------
+function w1(){const s=clean(document.getElementById('w1in').value);const o=document.getElementById('w1out');if(s.length<3){o.textContent=T('请输入至少 3 位 0/1。','Enter at least 3 bits.');return;}
+  const d1=del1(s),d2=[...del2(s)].sort();const n=s.length;
+  o.innerHTML=T(`长度 ${n}，游程数 ${runs(s)}。删 1 位得到 <b>${d1.size}</b> 个不同的串（等于游程数）；删 2 位共有 C(${n},2) = ${n*(n-1)/2} 种删法，但只得到 <b>${d2.length}</b> 个不同的串：`,
+   `Length ${n}, ${runs(s)} runs. One deletion gives <b>${d1.size}</b> distinct strings (the number of runs); two deletions can be done in C(${n},2) = ${n*(n-1)/2} ways but give only <b>${d2.length}</b> distinct strings:`)+
+   '<div class="chips">'+d2.map(x=>`<span class="chip">${x}</span>`).join('')+'</div>';}
+
+// ---------- widget 2 ----------
+function w2(){const a=clean(document.getElementById('w2a').value),b=clean(document.getElementById('w2b').value),o=document.getElementById('w2out');
+  if(a.length!==b.length||a.length<3){o.textContent=T('两个串需要等长，且至少 3 位。','Both strings must have the same length, at least 3.');return;}
+  const n=a.length,c=lcs(a,b);const conflict=c.length>=n-2;
+  let html=T(`最长公共子序列长度 <b>${c.length}</b>（例如 <code>${c||'∅'}</code>），n − 2 = ${n-2}。`,`Longest common subsequence has length <b>${c.length}</b> (e.g. <code>${c||'∅'}</code>); n − 2 = ${n-2}. `);
+  if(conflict){const A=del2(a),common=[...del2(b)].filter(x=>A.has(x)).sort();
+    html+=`<span class="bad">${T('冲突：','Conflict: ')}</span>`+T(`它们的删除球有 ${common.length} 个公共串，不能同时放进一个两位删除码：`,`their deletion balls share ${common.length} strings, so they cannot both be in a two-deletion code:`)+'<div class="chips">'+common.map(x=>`<span class="chip hit">${x}</span>`).join('')+'</div>';}
+  else html+=`<span class="ok">${T('不冲突：','No conflict: ')}</span>`+T('删除球不相交，可以同时放进码里。','their deletion balls are disjoint, so both can be in the code.');
+  o.innerHTML=html;}
+
+// ---------- widget 3 ----------
+function maxIS(N,adj){ // adj: array of BigInt-free bitsets as arrays of booleans -> use simple B&B with ints (N<=128)
+  const nb=adj.map(r=>{const s=new Set();r.forEach((v,j)=>{if(v)s.add(j)});return s;});
+  let best=[];const order=[...Array(N).keys()].sort((x,y)=>nb[x].size-nb[y].size);
+  function rec(cand,cur){if(cur.length+cand.length<=best.length)return;if(!cand.length){if(cur.length>best.length)best=cur.slice();return;}
+    // greedy colouring bound on complement: partition cand into cliques of G
+    const cl=[];for(const v of cand){let put=false;for(const c of cl){if(c.every(u=>nb[v].has(u))){c.push(v);put=true;break;}}if(!put)cl.push([v]);}
+    if(cur.length+cl.length<=best.length)return;
+    const v=cand[0];cur.push(v);rec(cand.filter(u=>u!==v&&!nb[v].has(u)),cur);cur.pop();rec(cand.slice(1),cur);}
+  rec(order,[]);return best;}
+const w3cache={};
+function w3(){const n=+document.getElementById('w3n').value,N=1<<n,o=document.getElementById('w3out');
+  const words=[...Array(N).keys()].map(v=>v.toString(2).padStart(n,'0'));
+  if(!w3cache[n]){const balls=words.map(del2);const adj=words.map((_,i)=>words.map((_,j)=>{if(i===j)return false;for(const y of balls[i])if(balls[j].has(y))return true;return false;}));
+    let E=0;adj.forEach(r=>r.forEach(v=>{if(v)E++}));w3cache[n]={adj,E:E/2,best:maxIS(N,adj)};}
+  const {adj,E,best}=w3cache[n];const inB=new Set(best);
+  let vt=0;for(const w of words){let s=0;for(let i=0;i<n;i++)if(w[i]==='1')s+=i+1;if(s%(n+1)===0)vt++;}
+  o.innerHTML=T(`n = ${n}：${N} 个点、${E} 条边。最大独立集大小 <b>${best.length}</b>（穷举证明为最优），例如：`,`n = ${n}: ${N} vertices, ${E} edges. Maximum independent set has size <b>${best.length}</b> (proved optimal by exhaustive search), e.g.:`)+
+    '<div class="chips">'+best.map(i=>`<span class="chip hit">${words[i]}</span>`).join('')+'</div>';
+  const cv=document.getElementById('w3c'),ctx=cv.getContext('2d');const W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
+  const R=Math.min(W,H)/2-70,cx=W/2,cy=H/2;const P=words.map((_,i)=>[cx+R*Math.cos(2*Math.PI*i/N-Math.PI/2),cy+R*Math.sin(2*Math.PI*i/N-Math.PI/2)]);
+  ctx.lineWidth=0.4;ctx.strokeStyle='rgba(60,80,100,0.18)';ctx.beginPath();for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)if(adj[i][j]){ctx.moveTo(...P[i]);ctx.lineTo(...P[j]);}ctx.stroke();
+  for(let i=0;i<N;i++){ctx.beginPath();ctx.arc(...P[i],inB.has(i)?6:3,0,7);ctx.fillStyle=inB.has(i)?'#c0563a':'#7d8a99';ctx.fill();
+    if(N<=64||inB.has(i)){ctx.fillStyle=inB.has(i)?'#c0563a':'#8a95a3';ctx.font=(N<=64?'10px':'9px')+' Menlo,monospace';const a=2*Math.PI*i/N-Math.PI/2;ctx.textAlign=Math.cos(a)<-0.01?'right':'left';ctx.save();ctx.translate(cx+(R+8)*Math.cos(a),cy+(R+8)*Math.sin(a));ctx.rotate(Math.cos(a)<-0.01?a+Math.PI:a);ctx.fillText(words[i],0,3);ctx.restore();}}
+}
+
+// ---------- widget 4: progress chart ----------
+function w4(){const svg=document.getElementById('w4');const rows=[['ils-baseline',557],['lns',562],['lns2',569],[T('此前纪录','previous record'),567]];
+  const x0=150,x1=730,lo=540,hi=575,sx=v=>x0+(v-lo)/(hi-lo)*(x1-x0);let s='';
+  rows.forEach(([name,v],k)=>{const y=20+k*48;const rec=k===3;s+=`<text x="10" y="${y+22}" font-size="15" fill="#1d2430">${name}</text><rect x="${x0}" y="${y}" width="${sx(v)-x0}" height="30" rx="4" fill="${rec?'#b9c6d0':(v>567?'#c0563a':'#1f6f8b')}"/><text x="${sx(v)+6}" y="${y+21}" font-size="15" font-weight="700" fill="#1d2430">${v}</text>`;});
+  s+=`<line x1="${sx(567)}" x2="${sx(567)}" y1="10" y2="210" stroke="#c0563a" stroke-dasharray="4 4"/>`;
+  s+=`<text x="${x0}" y="225" font-size="12" fill="#5b6575">${T('横轴从 540 开始','axis starts at 540')}</text>`;svg.innerHTML=s;}
+
+// ---------- widget 5: browser verify ----------
+function verifyText(txt){const W=txt.split(/\r?\n/).map(s=>s.trim()).filter(s=>s&&!s.startsWith('#'));const o=document.getElementById('w5out');
+  if(!W.length){o.textContent=T('文件是空的。','Empty file.');return;}const n=W[0].length;
+  if(!W.every(w=>w.length===n&&/^[01]+$/.test(w))){o.innerHTML=`<span class="bad">${T('格式错误：每行应是同样长度的 0/1 串。','Bad format: each line must be a 0/1 string of the same length.')}</span>`;return;}
+  if(new Set(W).size!==W.length){o.innerHTML=`<span class="bad">${T('有重复码字。','Duplicate codewords.')}</span>`;return;}
+  const t0=performance.now();const owner=new Map();
+  for(let k=0;k<W.length;k++){for(const y of del2(W[k])){if(owner.has(y)){o.innerHTML=`<span class="bad">${T('不合格','FAIL')}</span>: ${W[owner.get(y)]} ${T('和','and')} ${W[k]} ${T('都能删成','both reach')} ${y}`;return;}owner.set(y,k);}}
+  o.innerHTML=`<span class="ok">OK</span> n = ${n}, ${T('码字数','size')} = ${W.length}. ${T(`检查了 ${owner.size.toLocaleString()} 个删除结果，两两不重合（用时 ${Math.round(performance.now()-t0)} 毫秒）。`,`${owner.size.toLocaleString()} deletion results checked, none shared (${Math.round(performance.now()-t0)} ms).`)}`;}
+document.getElementById('w5file').addEventListener('change',e=>{const f=e.target.files[0];if(f)f.text().then(verifyText);});
+document.getElementById('w5load').addEventListener('click',()=>{const o=document.getElementById('w5out');o.textContent=T('载入中…','Loading…');
+  fetch('n18_569.txt').catch(()=>null).then(r=>r&&r.ok?r.text():fetch('https://raw.githubusercontent.com/melon-claw/two-deletion-codes/main/codes/n18_569.txt').then(r=>r.ok?r.text():Promise.reject()))
+  .then(verifyText).catch(()=>{o.textContent=T('载入失败，请用上面的按钮选择本地文件 codes/n18_569.txt。','Could not load; choose codes/n18_569.txt with the file button.')});});
+
+function render(){w1();w2();w3();w4();}
+['w1in'].forEach(id=>document.getElementById(id).addEventListener('input',w1));
+['w2a','w2b'].forEach(id=>document.getElementById(id).addEventListener('input',w2));
+document.getElementById('w3n').addEventListener('change',w3);
+let L='zh';try{L=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')||(navigator.language.startsWith('zh')?'zh':'en')}catch(e){}
+setLang(L);
+</script>
+</body>
+</html>
