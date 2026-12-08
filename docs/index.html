@@ -62,17 +62,19 @@ footer{max-width:880px;margin:auto;padding:20px;font-size:13px;color:var(--muted
 </div></header>
 <main>
 
-<h1><span class="zh">丢了任意两位也能还原：<br>码长 18 找到 569 个码字</span><span class="en">Recover from any two lost bits:<br>a length-18 code with 569 codewords</span></h1>
-<p class="lead zh">这一页从高中数学讲起，解释“两位删除纠错码”是什么、为什么难、我们怎么找到一个比公开纪录多 2 个码字的码，以及你怎样自己验证它。</p>
-<p class="lead en">This page starts from high-school mathematics and explains what a two-deletion-correcting code is, why finding a large one is hard, how we found one with two more codewords than the best published, and how you can check it yourself.</p>
+<h1><span class="zh">丢了任意两位也能还原：<br>码长 17 找到 360 个、码长 18 找到 582 个码字</span><span class="en">Recover from any two lost bits:<br>360 codewords at length 17, 582 at length 18</span></h1>
+<p class="lead zh">这一页从高中数学讲起，解释“两位删除纠错码”是什么、为什么难、我们怎么找到比此前已知最好的码更大的码（码长 17 多 8 个，码长 18 多 11 个），以及你怎样自己验证它们。</p>
+<p class="lead en">This page starts from high-school mathematics and explains what a two-deletion-correcting code is, why finding a large one is hard, how we found codes larger than the best previously known (8 more codewords at length 17, 11 more at length 18), and how you can check them yourself.</p>
 
 <table>
-<tr><th>n</th><th class="num"><span class="zh">本工作</span><span class="en">This work</span></th><th class="num"><span class="zh">此前公开最好</span><span class="en">Previous best published</span></th><th class="num"><span class="zh">已知上界</span><span class="en">Known upper bound</span></th></tr>
-<tr><td>16</td><td class="num">213</td><td class="num">220</td><td class="num">487</td></tr>
-<tr><td>17</td><td class="num win">349</td><td class="num">349</td><td class="num">862</td></tr>
-<tr><td>18</td><td class="num win">569</td><td class="num">567</td><td class="num">1539</td></tr>
+<tr><th>n</th><th class="num"><span class="zh">本工作</span><span class="en">This work</span></th><th><span class="zh">此前已知最好</span><span class="en">Best known before</span></th><th class="num"><span class="zh">已知上界</span><span class="en">Known upper bound</span></th></tr>
+<tr><td>16</td><td class="num">226</td><td><span class="zh">226（EinsteinArena，已公开）</span><span class="en">226 (EinsteinArena, public)</span></td><td class="num">487</td></tr>
+<tr><td>17</td><td class="num win">360</td><td><span class="zh">352（Shoal 公告，码未公开）；已发表 349</span><span class="en">352 (announced by Shoal, code not public); 349 published</span></td><td class="num">862</td></tr>
+<tr><td>18</td><td class="num win">582</td><td><span class="zh">571（mathforge，已公开）</span><span class="en">571 (mathforge, public)</span></td><td class="num">1539</td></tr>
 </table>
-<p class="small"><span class="zh">n = 17、18 的此前最好和全部上界取自 Weindel 与 Heckel，arXiv:2504.00613 v2（2026）表 2（下界为 ReduMIS 列，上界为线性规划列），原文未公开对应的码；n = 16 的 220 是 EinsteinArena 上的公开码（2026 年 10 月）。码长 17 我们找到了两份不同的 349 码。</span><span class="en">For n = 17 and 18 the previous best, and all upper bounds, are from Weindel and Heckel, arXiv:2504.00613 v2 (2026), Table 2 (ReduMIS column; LP upper bound); their codes were not published. For n = 16, 220 is a public code on EinsteinArena (October 2026). At length 17 we found two different codes of size 349.</span></p>
+<p class="small"><span class="zh">来源：349 和全部上界取自 Weindel 与 Heckel，arXiv:2504.00613 v2（2026）表 2（下界为 ReduMIS 列，上界为线性规划列），原文未公开码；n = 16 的 226 是 EinsteinArena 上 kgrey 的公开码；n = 17 的 352 见 Shoal 2026 年 11 月的公告；n = 18 的 571 是 GitHub 上 mathforge 项目公开的三份码。n = 16 我们的 226 是另一份不同的码，只是追平。详见第 9 节末的致谢。</span><span class="en">Sources: 349 and all upper bounds are from Weindel and Heckel, arXiv:2504.00613 v2 (2026), Table 2 (ReduMIS column; LP upper bound); their codes were not published. The n = 16 value 226 is a public code by kgrey on EinsteinArena; 352 at n = 17 was announced by Shoal in November 2026; 571 at n = 18 is three public codes from the mathforge project on GitHub. Our n = 16 code of size 226 is a different code and only ties. See the credits at the end of section 9.</span></p>
+<div class="box"><div class="tag"><span class="zh">更正</span><span class="en">Correction</span></div>
+<span class="zh">这一页早先的版本说我们 n = 18 的 569 码比已发表的最好值（567）多 2 个。我们当时漏看了已公开的 570、571 码，那个说法是错的。早先的码保留在仓库的 <code>codes/earlier/</code>。</span><span class="en">An earlier version of this page said our n = 18 code of size 569 beat the best published value (567) by two. We had missed public codes of size 570 and 571, so that claim was wrong. The earlier codes are kept in <code>codes/earlier/</code> in the repository.</span></div>
 
 <ol class="toc">
 <li><a href="#s1"><span class="zh">二进制串与计数</span><span class="en">Binary strings and counting</span></a></li>
@@ -82,7 +84,7 @@ footer{max-width:880px;margin:auto;padding:20px;font-size:13px;color:var(--muted
 <li><a href="#s5"><span class="zh">只删一位：VT 码</span><span class="en">One deletion: VT codes</span></a></li>
 <li><a href="#s6"><span class="zh">两位删除为什么难</span><span class="en">Why two deletions are hard</span></a></li>
 <li><a href="#s7"><span class="zh">变成图论问题</span><span class="en">Turning it into a graph problem</span></a></li>
-<li><a href="#s8"><span class="zh">我们的搜索方法</span><span class="en">Our search method</span></a></li>
+<li><a href="#s8"><span class="zh">我们的搜索方法</span><span class="en">Our search methods</span></a></li>
 <li><a href="#s9"><span class="zh">走过的路线</span><span class="en">The routes we tried</span></a></li>
 <li><a href="#s10"><span class="zh">自己验证</span><span class="en">Check it yourself</span></a></li>
 </ol>
@@ -217,14 +219,14 @@ n = <select id="w3n"><option>5</option><option selected>6</option><option>7</opt
 <div class="en"><p class="small">A trick for building the graph: rather than comparing all pairs, list for every string y of length n−2 which words can be shortened to y; words on the same list conflict. This builds the graph in tens of seconds.</p></div>
 
 <!-- 8 -->
-<h2 id="s8"><span class="no">8</span><span class="zh">我们的搜索方法</span><span class="en">Our search method</span></h2>
+<h2 id="s8"><span class="no">8</span><span class="zh">我们的搜索方法</span><span class="en">Our search methods</span></h2>
 <h3><span class="zh">第一步：贪心</span><span class="en">Step 1: greedy</span></h3>
 <p class="zh">每次挑当前冲突最少的点放进码里，删掉它和它的所有邻居，重复到图空为止。直觉是：冲突少的点“占地”小。n = 17 时贪心就能给出 327 个码字。</p>
 <p class="en">Repeatedly pick the vertex with the fewest remaining conflicts, put it in the code, and delete it and its neighbours. Intuition: low-conflict words take up little room. At n = 17 greedy already gives 327 codewords.</p>
 <h3><span class="zh">第二步：局部搜索</span><span class="en">Step 2: local search</span></h3>
 <p class="zh">试着用 2 个新点换掉 1 个旧点（一换二），或强行塞进一个点、踢掉和它冲突的码字，再重新补满。这能把 n = 17 推到 344，但之后就停住了，像爬到一个小山头。</p>
 <p class="en">Try swapping one codeword for two new ones, or force a word in, evict its conflicts and refill. This pushes n = 17 to 344, then stalls, like reaching the top of a small hill.</p>
-<h3><span class="zh">第三步：大邻域搜索 + 精确求解（关键）</span><span class="en">Step 3: large-neighbourhood search with an exact solver (the key step)</span></h3>
+<h3><span class="zh">第三步：大邻域搜索 + 精确求解</span><span class="en">Step 3: large-neighbourhood search with an exact solver</span></h3>
 <div class="zh">
 <ol class="steps">
 <li>从当前最好的码里，拆掉约 22 个“彼此靠近”的码字（沿冲突图走两步找邻居）。</li>
@@ -233,7 +235,7 @@ n = <select id="w3n"><option>5</option><option selected>6</option><option>7</opt
 <li>如果补回来的不少于拆掉的，就接受新码；多了就是进步，一样多也接受，让搜索在“高原”上随机走动。</li>
 </ol>
 <p>第 3 步的精确求解用的是<b>分支定界</b>：逐个决定选不选某个点，同时估一个“最多还能再选几个”的上界，如果现有数量加上界都赢不了当前最好，这条分支就不用再往下试。上界来自<b>染色</b>：把候选点分成若干组，每组里的点两两冲突，那么每组最多选一个，组数就是上界。实现时用位运算，一次处理 64 个点。</p>
-<p>以前我们把小图写成文件交给外部求解器，每 10 到 20 秒才做一轮；改成程序内部精确求解后，每秒能做约 1,500 轮。速度提高几万倍，是这次能刷新纪录的主要原因。</p>
+<p>以前我们把小图写成文件交给外部求解器，每 10 到 20 秒才做一轮；改成程序内部精确求解后，每秒能做约 1,500 轮。这一步给出了 213 / 349 / 569，然后就停住了：每次只动 22 个码字、又要求随时没有冲突，跳不出现在的山头。</p>
 </div>
 <div class="en">
 <ol class="steps">
@@ -243,11 +245,52 @@ n = <select id="w3n"><option>5</option><option selected>6</option><option>7</opt
 <li>Accept the new code if it is not smaller. Bigger is progress; equal is also accepted, so the search can wander across plateaus.</li>
 </ol>
 <p>Step 3 uses <b>branch and bound</b>: decide vertex by vertex whether to take it, while estimating how many more could possibly be taken; if the current count plus that bound cannot beat the best so far, abandon the branch. The bound comes from <b>colouring</b>: split the candidates into groups whose members all conflict with each other; at most one per group can be chosen, so the number of groups is a bound. Bit operations handle 64 vertices at a time.</p>
-<p>Earlier we wrote each small graph to a file for an external solver, which took 10 to 20 seconds per round. Solving it inside our own program does about 1,500 rounds per second. That speed-up of tens of thousands of times is the main reason the record fell.</p>
+<p>Earlier we wrote each small graph to a file for an external solver, which took 10 to 20 seconds per round. Solving it inside our own program does about 1,500 rounds per second. This gave 213 / 349 / 569 and then stalled: moving only 22 codewords at a time, and never allowing a conflict, it could not leave the current hill.</p>
+</div>
+<h3><span class="zh">第四步：固定大小、允许冲突的禁忌搜索（关键）</span><span class="en">Step 4: fixed-size tabu search that allows conflicts (the key step)</span></h3>
+<div class="zh">
+<p>换个思路：先把码的大小 k 定死（比当前最好多 1），<b>允许暂时有冲突</b>，目标是把“冲突的码字对数”降到 0。</p>
+<ol class="steps">
+<li>每一步，从有冲突的码字里换出一个，再换进一个冲突很少的词，选让冲突对数最小的那次交换。</li>
+<li>刚换出的词在接下来若干步内不许换回来（这叫<b>禁忌</b>），防止原地兜圈子；偶尔做一次随机交换。</li>
+<li>冲突降到 0，就得到一个 k 个码字的合格码：存下来，k 加 1，继续。</li>
+</ol>
+<p>允许冲突，相当于允许“先下山再上山”，搜索能穿过合格码之间的低谷。码长 16 上它两分钟就把卡住的 213 推到 217。卡住时从最好的码换一个随机种子重启，往往又能涨。</p>
+</div>
+<div class="en">
+<p>A different idea: fix the code size k (one more than the current best), <b>allow conflicts for a while</b>, and try to bring the number of conflicting pairs down to 0.</p>
+<ol class="steps">
+<li>At each step, swap out one conflicting codeword and swap in a word with few conflicts, choosing the swap that leaves the fewest conflicting pairs.</li>
+<li>A word just swapped out may not come back for a number of steps (it is <b>tabu</b>), which stops the search from going in circles; now and then a random swap is made.</li>
+<li>When no conflicts are left, we have a valid code of size k: save it, increase k by one and continue.</li>
+</ol>
+<p>Allowing conflicts lets the search go downhill before climbing again, crossing the valleys between valid codes. At n = 16 it pushed the stuck 213 to 217 in two minutes. When it stalls, restarting from the best code with a new random seed often brings more.</p>
+</div>
+<h3><span class="zh">第五步：好的起点</span><span class="en">Step 5: good starting points</span></h3>
+<div class="zh">
+<p>禁忌搜索从哪里出发，影响很大。两个特别好用的起点：</p>
+<ul>
+<li><b>跨码长种子。</b>取 EinsteinArena 上公开的 n = 16 好码（225、226 个码字），每个码字末尾分别补 0 和 1，去掉冲突、贪心补满，得到约 337 个词的 n = 17 起点。禁忌搜索从这里 1 分钟到 352、16 分钟到 354，接着跑到 <b>360</b>。反方向也有用：把 n = 17 码截短一位，得到了一份和公开码不同的 n = 16 226 码。</li>
+<li><b>对称种子。</b>只找在“先取补再翻转”（x ↦ 翻转(取补(x))）下不变的码。删除冲突在这个变换下不变，所以可以把每对 {x, 它的像} 当成一个点，图的规模减半。在这张小一半的图上从空集开始禁忌搜索，n = 17 两分钟到 354，n = 18 十四分钟到 578。把 578 交给不带对称的禁忌搜索，涨到 <b>582</b>。这份码不依赖任何外部公开的码。</li>
+</ul>
+</div>
+<div class="en">
+<p>Where tabu search starts matters a lot. Two kinds of starting point worked especially well:</p>
+<ul>
+<li><b>Cross-length seeds.</b> Take the strong public n = 16 codes from EinsteinArena (225 and 226 codewords), append both 0 and 1 to every codeword, remove conflicts and fill up greedily: about 337 words at n = 17. From there tabu search reached 352 in a minute, 354 in 16 minutes, and then <b>360</b>. The other direction helps too: shortening an n = 17 code by one bit gave an n = 16 code of size 226 that differs from the public ones.</li>
+<li><b>Symmetric seeds.</b> Only look for codes unchanged by "complement, then reverse" (x ↦ reverse(complement(x))). Conflicts are preserved by this map, so each pair {x, its image} can be treated as one vertex, halving the graph. Tabu search on this half-size graph from an empty start reached 354 at n = 17 in two minutes and 578 at n = 18 in 14 minutes. Handing the 578 to the unsymmetric tabu search grew it to <b>582</b>. This code does not depend on any outside public code.</li>
+</ul>
+</div>
+<h3><span class="zh">第六步：用精确求解器证明“小改动已经没用”</span><span class="en">Step 6: an exact solver shows small changes no longer help</span></h3>
+<div class="zh">
+<p>一个有用的事实：两个冲突的词，1 的个数最多差 2。于是可以固定码里重量在某个窗口（1–2 层）之外的全部码字，只把窗口里的部分交给精确求解器 OR-Tools CP-SAT 重填。n = 17 上，所有单层窗口和大多数两层窗口都被<b>证明</b>已经最优；剩下几个证不完的，也没找到更好的重填。结论：再往上走只能靠大范围的重排，正是允许冲突的禁忌搜索擅长的。</p>
+</div>
+<div class="en">
+<p>A useful fact: two conflicting words have numbers of 1s differing by at most 2. So we can fix every codeword whose weight lies outside a window of 1–2 layers and hand only the window to the exact solver OR-Tools CP-SAT. At n = 17 every one-layer window and most two-layer windows were <b>proved</b> already optimal; for the few it could not finish, no better refill was found either. The conclusion: further progress needs large rearrangements, which is exactly what tabu search with conflicts is good at.</p>
 </div>
 <div class="widget">
 <div class="tag"><span class="zh">各路线在 n = 18 上的进展</span><span class="en">Progress at n = 18 by route</span></div>
-<svg class="chart" viewBox="0 0 760 230" id="w4"></svg>
+<svg class="chart" viewBox="0 0 760 290" id="w4"></svg>
 </div>
 
 <!-- 9 -->
@@ -258,12 +301,29 @@ n = <select id="w3n"><option>5</option><option selected>6</option><option>7</opt
 <tr><th><span class="zh">路线</span><span class="en">Route</span></th><th><span class="zh">做法</span><span class="en">Idea</span></th><th class="num">n=16</th><th class="num">n=17</th><th class="num">n=18</th><th><span class="zh">结论</span><span class="en">Verdict</span></th></tr>
 <tr><td>ils-baseline</td><td><span class="zh">贪心 + 局部搜索，10 分钟</span><span class="en">greedy + local search, 10 min</span></td><td class="num">211</td><td class="num">344</td><td class="num">557</td><td><span class="zh">很快停住</span><span class="en">stalls quickly</span></td></tr>
 <tr><td>kamis</td><td><span class="zh">开源求解器 KaMIS 跑整张图</span><span class="en">open-source KaMIS on the whole graph</span></td><td class="num">211</td><td class="num">—</td><td class="num">—</td><td><span class="zh">纪录用的 ReduMIS 需要超过 15 GB 内存，跑不动</span><span class="en">ReduMIS, used for the records, needs more than 15 GB of memory</span></td></tr>
-<tr><td>symmetry</td><td><span class="zh">只找翻转 / 取补后不变的码</span><span class="en">only codes invariant under reversal / complement</span></td><td class="num">210</td><td class="num">—</td><td class="num">—</td><td><span class="zh">变差，走不通</span><span class="en">worse; dead end</span></td></tr>
+<tr><td>symmetry</td><td><span class="zh">只找翻转 / 取补后不变的码，用弱求解器</span><span class="en">only codes invariant under reversal / complement, weak solver</span></td><td class="num">210</td><td class="num">—</td><td class="num">—</td><td><span class="zh">当时以为走不通（见 symmetry-quotient）</span><span class="en">looked like a dead end (see symmetry-quotient)</span></td></tr>
 <tr><td>lns</td><td><span class="zh">大邻域搜索，子图交给 ReduMIS</span><span class="en">LNS, subgraph sent to ReduMIS</span></td><td class="num">212</td><td class="num">346</td><td class="num">562</td><td><span class="zh">有效但慢</span><span class="en">works but slow</span></td></tr>
-<tr><td>lns2</td><td><span class="zh">大邻域搜索，程序内精确求解</span><span class="en">LNS, in-process exact solver</span></td><td class="num">213</td><td class="num win">349</td><td class="num win">569</td><td><span class="zh">追平 / 超过纪录</span><span class="en">ties / beats the record</span></td></tr>
+<tr><td>lns2</td><td><span class="zh">大邻域搜索，程序内精确求解</span><span class="en">LNS, in-process exact solver</span></td><td class="num">213</td><td class="num">349</td><td class="num">569</td><td><span class="zh">之后停住</span><span class="en">then stalls</span></td></tr>
+<tr><td>tabu-kfixed</td><td><span class="zh">固定大小、允许冲突的禁忌搜索</span><span class="en">fixed-size tabu search allowing conflicts</span></td><td class="num">217</td><td class="num win">360</td><td class="num">579</td><td><span class="zh">主力；n = 18 这一列从公开的 571 出发</span><span class="en">the workhorse; the n = 18 entry starts from the public 571</span></td></tr>
+<tr><td>xlen-seeds</td><td><span class="zh">别的码长的好码加长 / 截短一位作起点</span><span class="en">lengthen / shorten good codes of another length as seeds</span></td><td class="num">226</td><td class="num">354</td><td class="num">—</td><td><span class="zh">n = 17 最好的起点；n = 16 得到新的 226</span><span class="en">best seeds at n = 17; a new 226 at n = 16</span></td></tr>
+<tr><td>symmetry-quotient</td><td><span class="zh">rc 对称商图上的禁忌搜索，再去掉对称精修</span><span class="en">tabu search on the rc-symmetric quotient, then unsymmetric polishing</span></td><td class="num">220</td><td class="num">354</td><td class="num win">582</td><td><span class="zh">从零得到顶尖起点；n = 18 最好</span><span class="en">top seeds from nothing; best at n = 18</span></td></tr>
+<tr><td>exact-windows</td><td><span class="zh">CP-SAT 精确重填 1–2 层重量窗口</span><span class="en">CP-SAT exact refill of 1–2 weight layers</span></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td><span class="zh">没有改进，但证明了小窗口已最优</span><span class="en">no gain, but proved small windows optimal</span></td></tr>
 </table>
-<p class="small zh">对称这条路的启示：好码往往没有漂亮的对称性，强加对称会损失码字。</p>
-<p class="small en">Lesson from the symmetry route: good codes need not be symmetric, and forcing symmetry costs codewords.</p>
+<p class="small zh">没走通的也记下了：n = 17 上 360 之后，交叉、边加权、更大的精确重填等又跑了 4 核约 2.5 小时，没到 361；n = 16 从 226 出发约 20 次重启没到 227。对称这条路的启示也改了：早先“强加对称会损失码字”的结论，其实是求解器太弱造成的。</p>
+<p class="small en">Dead ends are recorded too: after 360 at n = 17, crossover, edge weighting and larger exact refills ran for about 2.5 hours on 4 cores without reaching 361; at n = 16 about 20 restarts from 226 did not reach 227. And the lesson of the symmetry route changed: the earlier conclusion that forcing symmetry costs codewords was really caused by a weak solver.</p>
+<h3><span class="zh">致谢与此前结果</span><span class="en">Credits and prior results</span></h3>
+<div class="zh"><ul>
+<li>F. Weindel、R. Heckel，<i>LLM-Guided Search for Deletion-Correcting Codes</i>，arXiv:2504.00613 v2：ReduMIS 结果 215 / 349 / 567 和线性规划上界。</li>
+<li>EinsteinArena 题目 two-deletion-code-16：kgrey 的 226 码和另外两份 225 码是我们 n = 17 跨码长种子的来源；那里的讨论指出冲突的词重量最多差 2。</li>
+<li>Shoal（shoal.club）2026 年 11 月公告 n = 17 的 352 码（未公开码）。</li>
+<li>mathforge（<a href="https://github.com/mvbalaji/mathforge-two-deletion-codes">github.com/mvbalaji/mathforge-two-deletion-codes</a>）公开的三份 n = 18 的 571 码；我们从它出发也到过 579。我们的 582 来自对称种子，在翻转、取补意义下与它们最多共享 8 个码字。</li>
+</ul></div>
+<div class="en"><ul>
+<li>F. Weindel and R. Heckel, <i>LLM-Guided Search for Deletion-Correcting Codes</i>, arXiv:2504.00613 v2: ReduMIS sizes 215 / 349 / 567 and the LP upper bounds.</li>
+<li>EinsteinArena problem two-deletion-code-16: kgrey's 226 code and two codes of size 225 were the source of our cross-length seeds at n = 17; the discussion there pointed out that conflicting words differ in weight by at most 2.</li>
+<li>Shoal (shoal.club) announced a code of size 352 at n = 17 in November 2026 (code not published).</li>
+<li>mathforge (<a href="https://github.com/mvbalaji/mathforge-two-deletion-codes">github.com/mvbalaji/mathforge-two-deletion-codes</a>) published three n = 18 codes of size 571; starting from them we also reached 579. Our 582 comes from a symmetric seed and shares at most 8 codewords with each of them, up to reversal and complement.</li>
+</ul></div>
 
 <!-- 10 -->
 <h2 id="s10"><span class="no">10</span><span class="zh">自己验证</span><span class="en">Check it yourself</span></h2>
@@ -271,42 +331,44 @@ n = <select id="w3n"><option>5</option><option selected>6</option><option>7</opt
 <p>纪录类结果最重要的是可验证。仓库里有两种互相独立的检验程序，只需要 Python：</p>
 </div>
 <div class="en"><p>For a record, verifiability is what matters. The repository has two independent checkers that need only Python:</p></div>
-<pre class="box mono" style="white-space:pre-wrap">python3 tools/verify.py     codes/n18_569.txt
-python3 tools/verify_lcs.py codes/n18_569.txt</pre>
+<pre class="box mono" style="white-space:pre-wrap">python3 tools/verify.py     codes/n18_582.txt
+python3 tools/verify_lcs.py codes/n18_582.txt</pre>
 <div class="zh">
 <ul>
 <li><code>verify.py</code> 对每个码字列出删 2 位能得到的所有串，检查没有一个串出现两次（第 4 节命题的第一种说法）。</li>
-<li><code>verify_lcs.py</code> 对全部 C(569,2) = 161,596 对码字逐对计算最长公共子序列，检查都小于 16（第二种说法）。</li>
+<li><code>verify_lcs.py</code> 对全部 C(582,2) = 169,071 对码字逐对计算最长公共子序列，检查都小于 16（第二种说法）。</li>
 </ul>
-<p>两者都输出 <code>OK n=18 size=569</code>。你也可以在下面直接把码文件拖进来，用浏览器检验。</p>
+<p>两者都输出 <code>OK n=18 size=582</code>（另两份码分别是 <code>OK n=17 size=360</code>、<code>OK n=16 size=226</code>）。你也可以在下面直接用浏览器检验。</p>
 </div>
 <div class="en">
 <ul>
 <li><code>verify.py</code> lists every string obtainable from each codeword by 2 deletions and checks none appears twice (first form of the proposition in section 4).</li>
-<li><code>verify_lcs.py</code> computes the LCS of all C(569,2) = 161,596 pairs and checks each is below 16 (second form).</li>
+<li><code>verify_lcs.py</code> computes the LCS of all C(582,2) = 169,071 pairs and checks each is below 16 (second form).</li>
 </ul>
-<p>Both print <code>OK n=18 size=569</code>. You can also check a code file right here in the browser:</p>
+<p>Both print <code>OK n=18 size=582</code> (and <code>OK n=17 size=360</code>, <code>OK n=16 size=226</code> for the other two codes). You can also check them right here in the browser:</p>
 </div>
 <div class="widget">
 <div class="tag"><span class="zh">互动：在浏览器里检验</span><span class="en">Try it: check in the browser</span></div>
-<button id="w5load"><span class="zh">载入 n=18 的 569 码并检验</span><span class="en">Load the n=18 code of size 569 and check</span></button>
+<button class="w5load" data-f="n18_582.txt"><span class="zh">检验 n=18 的 582 码</span><span class="en">Check the n=18 code (582)</span></button>
+<button class="w5load" data-f="n17_360.txt"><span class="zh">检验 n=17 的 360 码</span><span class="en">Check the n=17 code (360)</span></button>
+<button class="w5load" data-f="n16_226.txt"><span class="zh">检验 n=16 的 226 码</span><span class="en">Check the n=16 code (226)</span></button><br>
 <input type="file" id="w5file" accept=".txt">
 <div class="out" id="w5out"></div>
 </div>
 <div class="zh">
 <h3>注意事项</h3>
 <ul>
-<li>“此前公开最好”是我们在 Weindel–Heckel 论文表 2 中找到的数值；不排除别处有更大的、未发表的结果。欢迎指正。</li>
+<li>“此前已知最好”是我们在 2026 年 12 月 7 日查到的：论文、EinsteinArena、Shoal 和 GitHub。我们早先就漏看过公开的 571，所以不排除别处还有更大的结果。欢迎指正。</li>
 <li>结果尚未经过同行评审，但正确性不依赖评审：任何人都能用上面的程序复核。</li>
-<li>n = 16 我们的 213 仍比纪录 220（EinsteinArena 上的公开码）少 7 个。</li>
+<li>n = 16 我们的 226 只是追平公开的 226，没有超过。</li>
 </ul>
 </div>
 <div class="en">
 <h3>Caveats</h3>
 <ul>
-<li>"Previous best published" is what we found in Table 2 of Weindel–Heckel; larger unpublished results may exist. Corrections welcome.</li>
-<li>The result is not peer reviewed, but its correctness does not depend on review: anyone can re-check it with the programs above.</li>
-<li>At n = 16 our 213 is still 7 short of the record 220 (a public code on EinsteinArena).</li>
+<li>"Best known before" is what we found on 7 December 2026 in the paper, on EinsteinArena, from Shoal and on GitHub. We already missed the public 571 once, so larger results may exist elsewhere. Corrections welcome.</li>
+<li>The results are not peer reviewed, but their correctness does not depend on review: anyone can re-check them with the programs above.</li>
+<li>At n = 16 our 226 only ties the public 226; it does not beat it.</li>
 </ul>
 </div>
 </main>
@@ -372,11 +434,13 @@ function w3(){const n=+document.getElementById('w3n').value,N=1<<n,o=document.ge
 }
 
 // ---------- widget 4: progress chart ----------
-function w4(){const svg=document.getElementById('w4');const rows=[['ils-baseline',557],['lns',562],['lns2',569],[T('此前纪录','previous record'),567]];
-  const x0=150,x1=730,lo=540,hi=575,sx=v=>x0+(v-lo)/(hi-lo)*(x1-x0);let s='';
-  rows.forEach(([name,v],k)=>{const y=20+k*48;const rec=k===3;s+=`<text x="10" y="${y+22}" font-size="15" fill="#1d2430">${name}</text><rect x="${x0}" y="${y}" width="${sx(v)-x0}" height="30" rx="4" fill="${rec?'#b9c6d0':(v>567?'#c0563a':'#1f6f8b')}"/><text x="${sx(v)+6}" y="${y+21}" font-size="15" font-weight="700" fill="#1d2430">${v}</text>`;});
-  s+=`<line x1="${sx(567)}" x2="${sx(567)}" y1="10" y2="210" stroke="#c0563a" stroke-dasharray="4 4"/>`;
-  s+=`<text x="${x0}" y="225" font-size="12" fill="#5b6575">${T('横轴从 540 开始','axis starts at 540')}</text>`;svg.innerHTML=s;}
+function w4(){const svg=document.getElementById('w4');const P=571;
+  const rows=[['ils-baseline',557,0],['lns',562,0],['lns2',569,0],[T('mathforge（公开）','mathforge (public)'),571,1],[T('禁忌，从 571 出发','tabu from 571'),579,0],[T('rc 对称，从零','rc-symmetric, from 0'),578,0],[T('对称种子 + 禁忌','sym. seed + tabu'),582,0]];
+  const x0=190,x1=730,lo=540,hi=590,sx=v=>x0+(v-lo)/(hi-lo)*(x1-x0);let s='';const bh=26,gap=36,H=20+rows.length*gap+20;
+  svg.setAttribute('viewBox',`0 0 760 ${H}`);
+  rows.forEach(([name,v,ext],k)=>{const y=14+k*gap;s+=`<text x="10" y="${y+19}" font-size="15" fill="#1d2430">${name}</text><rect x="${x0}" y="${y}" width="${sx(v)-x0}" height="${bh}" rx="4" fill="${ext?'#b9c6d0':(v>P?'#c0563a':'#1f6f8b')}"/><text x="${sx(v)+6}" y="${y+19}" font-size="15" font-weight="700" fill="#1d2430">${v}</text>`;});
+  s+=`<line x1="${sx(P)}" x2="${sx(P)}" y1="6" y2="${H-24}" stroke="#c0563a" stroke-dasharray="4 4"/>`;
+  s+=`<text x="${x0}" y="${H-6}" font-size="12" fill="#5b6575">${T('横轴从 540 开始；虚线是此前公开最好的 571','axis starts at 540; dashed line = previous public best 571')}</text>`;svg.innerHTML=s;}
 
 // ---------- widget 5: browser verify ----------
 function verifyText(txt){const W=txt.split(/\r?\n/).map(s=>s.trim()).filter(s=>s&&!s.startsWith('#'));const o=document.getElementById('w5out');
@@ -387,9 +451,9 @@ function verifyText(txt){const W=txt.split(/\r?\n/).map(s=>s.trim()).filter(s=>s
   for(let k=0;k<W.length;k++){for(const y of del2(W[k])){if(owner.has(y)){o.innerHTML=`<span class="bad">${T('不合格','FAIL')}</span>: ${W[owner.get(y)]} ${T('和','and')} ${W[k]} ${T('都能删成','both reach')} ${y}`;return;}owner.set(y,k);}}
   o.innerHTML=`<span class="ok">OK</span> n = ${n}, ${T('码字数','size')} = ${W.length}. ${T(`检查了 ${owner.size.toLocaleString()} 个删除结果，两两不重合（用时 ${Math.round(performance.now()-t0)} 毫秒）。`,`${owner.size.toLocaleString()} deletion results checked, none shared (${Math.round(performance.now()-t0)} ms).`)}`;}
 document.getElementById('w5file').addEventListener('change',e=>{const f=e.target.files[0];if(f)f.text().then(verifyText);});
-document.getElementById('w5load').addEventListener('click',()=>{const o=document.getElementById('w5out');o.textContent=T('载入中…','Loading…');
-  fetch('n18_569.txt').catch(()=>null).then(r=>r&&r.ok?r.text():fetch('https://raw.githubusercontent.com/melon-claw/two-deletion-codes/main/codes/n18_569.txt').then(r=>r.ok?r.text():Promise.reject()))
-  .then(verifyText).catch(()=>{o.textContent=T('载入失败，请用上面的按钮选择本地文件 codes/n18_569.txt。','Could not load; choose codes/n18_569.txt with the file button.')});});
+document.querySelectorAll('.w5load').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.f,o=document.getElementById('w5out');o.textContent=T('载入中…','Loading…');
+  fetch(f).catch(()=>null).then(r=>r&&r.ok?r.text():fetch('https://raw.githubusercontent.com/melon-claw/two-deletion-codes/main/codes/'+f).then(r=>r.ok?r.text():Promise.reject()))
+  .then(t=>setTimeout(()=>verifyText(t),20)).catch(()=>{o.textContent=T(`载入失败，请用文件按钮选择本地文件 codes/${f}。`,`Could not load; choose codes/${f} with the file button.`)});}));
 
 function render(){w1();w2();w3();w4();}
 ['w1in'].forEach(id=>document.getElementById(id).addEventListener('input',w1));
